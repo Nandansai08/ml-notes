@@ -9,7 +9,8 @@ My notes while learning machine learning, as part of preparing for Google Summer
 | # | Lecture | Notes |
 |---|---|---|
 | 1 | Introduction and basic concepts | [01-introduction.md](cs229/01-introduction.md) |
-| 2 | Supervised learning setup, linear regression | coming next |
+| 2 | Supervised learning setup, linear regression, gradient descent | [02-linear-regression.md](cs229/02-linear-regression.md) |
+| 3 | Locally weighted and logistic regression | coming next |
 
 ## ML Zoomcamp (DataTalksClub)
 
