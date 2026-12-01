@@ -1,0 +1,22 @@
+# ML Notes
+
+My notes while learning machine learning, as part of preparing for Google Summer of Code 2027.
+
+## Stanford CS229 (Andrew Ng, Autumn 2018)
+
+[YouTube playlist](https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU) · [Official syllabus and notes](https://cs229.stanford.edu/syllabus-autumn2018.html)
+
+| # | Lecture | Notes |
+|---|---|---|
+| 1 | Introduction and basic concepts | [01-introduction.md](cs229/01-introduction.md) |
+| 2 | Supervised learning setup, linear regression | coming next |
+
+## ML Zoomcamp (DataTalksClub)
+
+[Course repo](https://github.com/DataTalksClub/machine-learning-zoomcamp). Homework notebooks will go in `zoomcamp/`.
+
+## How these notes work
+
+- Each lecture gets a one-page summary: the idea, key equations, a derivation done by hand, intuition and gotchas, open questions.
+- Handwritten derivations are scanned into `scans/`.
+- Math is written in LaTeX (`$...$`), which GitHub renders.
