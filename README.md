@@ -14,7 +14,11 @@ My notes while learning machine learning, as part of preparing for Google Summer
 
 ## ML Zoomcamp (DataTalksClub)
 
-[Course repo](https://github.com/DataTalksClub/machine-learning-zoomcamp). Homework notebooks will go in `zoomcamp/`.
+[Course repo](https://github.com/DataTalksClub/machine-learning-zoomcamp) · self-paced, 2026 cohort materials
+
+| Module | Topic | Notebook |
+|---|---|---|
+| 2 | Linear regression from scratch (car fuel efficiency) | [02-regression-homework.ipynb](zoomcamp/02-regression-homework.ipynb) |
 
 ## How these notes work
 
