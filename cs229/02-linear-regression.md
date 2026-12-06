@@ -231,10 +231,10 @@ def normal_equation(X, y):
     return np.linalg.pinv(X.T @ X) @ X.T @ y
 ```
 
-Check that both give (almost) the same $\theta$ on a small dataset, and compare with `sklearn.linear_model.LinearRegression`.
+Check that both give (almost) the same $\theta$ on a small dataset.
 
-- Zoomcamp module 2 (regression) builds the same model on a car-price dataset → link my homework notebook here when done.
-- `sklearn.linear_model.LinearRegression` uses a closed-form least-squares solver (like the normal equation); `SGDRegressor` uses stochastic gradient descent.
+- **Zoomcamp module 2** builds exactly this in plain NumPy, with no sklearn: the normal equation (plus regularization) to predict car fuel efficiency → [my homework notebook](../zoomcamp/02-regression-homework.ipynb).
+- Optional, outside Zoomcamp: sklearn's `LinearRegression` does the same thing with a closed-form solver, and `SGDRegressor` uses stochastic gradient descent. Worth knowing for later, but module 2 deliberately avoids it so you see the math.
 
 ---
 

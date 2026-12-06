@@ -227,7 +227,7 @@ def logistic_newton(X, y, iters=10):
 
 Check that both reach (almost) the same $\theta$, and that Newton gets there in about 10 steps vs thousands for gradient ascent. Compare with `sklearn.linear_model.LogisticRegression(penalty=None)`.
 
-- Zoomcamp module 3 (classification, customer churn prediction) uses `LogisticRegression` from sklearn on exactly this model → link my homework notebook here when done.
+- **Zoomcamp module 3** (classification, customer churn) is where sklearn first appears: it uses `LogisticRegression` from sklearn instead of writing it from scratch → link my module 3 homework notebook here when done.
 
 ---
 

@@ -147,7 +147,7 @@ Examples:
 
 ## 11. Links to code
 
-- Zoomcamp module 1 (intro to ML) covers the same supervised learning framing in code → link my homework notebook here when done.
+- Zoomcamp module 1 (intro to ML) covers the same supervised learning framing, plus the NumPy and Pandas basics used in later modules.
 
 ---
 
