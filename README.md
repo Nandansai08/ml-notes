@@ -10,7 +10,8 @@ My notes while learning machine learning, as part of preparing for Google Summer
 |---|---|---|
 | 1 | Introduction and basic concepts | [01-introduction.md](cs229/01-introduction.md) |
 | 2 | Supervised learning setup, linear regression, gradient descent | [02-linear-regression.md](cs229/02-linear-regression.md) |
-| 3 | Locally weighted and logistic regression | coming next |
+| 3 | Locally weighted regression, probabilistic interpretation, logistic regression, Newton's method | [03-locally-weighted-logistic-regression.md](cs229/03-locally-weighted-logistic-regression.md) |
+| 8 | Data splits, models and cross-validation | coming next (skipping 4–7 for now) |
 
 ## ML Zoomcamp (DataTalksClub)
 
