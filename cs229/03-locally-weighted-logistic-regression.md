@@ -30,12 +30,18 @@ Least squares isn't arbitrary: it's what you get from **maximum likelihood** if 
 To predict at a query point $x$:
 
 1. Fit $\theta$ to minimise a **weighted** squared error:
-$$\sum_{i=1}^{m} w^{(i)} \left( y^{(i)} - \theta^T x^{(i)} \right)^2$$
+
+```math
+\sum_{i=1}^{m} w^{(i)} \left( y^{(i)} - \theta^T x^{(i)} \right)^2
+```
+
 2. Output $\theta^T x$.
 
 The weights:
 
-$$w^{(i)} = \exp\left( -\frac{(x^{(i)} - x)^2}{2\tau^2} \right)$$
+```math
+w^{(i)} = \exp\left( -\frac{(x^{(i)} - x)^2}{2\tau^2} \right)
+```
 
 - $x^{(i)}$ **close** to $x$ → $w^{(i)} \approx 1$ → matters a lot.
 - $x^{(i)}$ **far** from $x$ → $w^{(i)} \approx 0$ → ignored.
@@ -56,13 +62,17 @@ Looks like a Gaussian bell curve centred at the query point, but it's **not** a 
 
 Assume each target is a linear function plus noise:
 
-$$y^{(i)} = \theta^T x^{(i)} + \epsilon^{(i)}, \qquad \epsilon^{(i)} \sim \mathcal{N}(0, \sigma^2) \text{ i.i.d.}$$
+```math
+y^{(i)} = \theta^T x^{(i)} + \epsilon^{(i)}, \qquad \epsilon^{(i)} \sim \mathcal{N}(0, \sigma^2) \text{ i.i.d.}
+```
 
 (i.i.d. = independently and identically distributed: errors don't affect each other and all come from the same distribution.)
 
 So
 
-$$p(y^{(i)} \mid x^{(i)}; \theta) = \frac{1}{\sqrt{2\pi}\sigma} \exp\left( -\frac{(y^{(i)} - \theta^T x^{(i)})^2}{2\sigma^2} \right)$$
+```math
+p(y^{(i)} \mid x^{(i)}; \theta) = \frac{1}{\sqrt{2\pi}\sigma} \exp\left( -\frac{(y^{(i)} - \theta^T x^{(i)})^2}{2\sigma^2} \right)
+```
 
 **Notation gotcha:** the semicolon in $p(y \mid x; \theta)$ means "$\theta$ is a parameter", not a random variable we condition on.
 
@@ -70,19 +80,21 @@ $$p(y^{(i)} \mid x^{(i)}; \theta) = \frac{1}{\sqrt{2\pi}\sigma} \exp\left( -\fra
 
 **Likelihood** = probability of the data, viewed as a function of $\theta$:
 
-$$L(\theta) = \prod_{i=1}^{m} p(y^{(i)} \mid x^{(i)}; \theta)$$
+```math
+L(\theta) = \prod_{i=1}^{m} p(y^{(i)} \mid x^{(i)}; \theta)
+```
 
 **Maximum likelihood estimation (MLE):** pick the $\theta$ that makes the observed data most probable.
 
 Products are messy, so take the log (same maximiser, because log is increasing):
 
-$$
+```math
 \begin{aligned}
 \ell(\theta) = \log L(\theta)
 &= \sum_{i=1}^{m} \log \left[ \frac{1}{\sqrt{2\pi}\sigma} \exp\left( -\frac{(y^{(i)} - \theta^T x^{(i)})^2}{2\sigma^2} \right) \right] \\
 &= m \log \frac{1}{\sqrt{2\pi}\sigma} \;-\; \frac{1}{\sigma^2} \cdot \underbrace{\frac{1}{2} \sum_{i=1}^{m} \left( y^{(i)} - \theta^T x^{(i)} \right)^2}_{J(\theta)}
 \end{aligned}
-$$
+```
 
 The first term doesn't depend on $\theta$. So **maximising $\ell(\theta)$ ⟺ minimising $J(\theta)$**, the least-squares cost from Lecture 2.
 
@@ -99,24 +111,32 @@ The first term doesn't depend on $\theta$. So **maximising $\ell(\theta)$ ⟺ mi
 
 ### The hypothesis: sigmoid
 
-$$h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}, \qquad g(z) = \frac{1}{1 + e^{-z}}$$
+```math
+h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}, \qquad g(z) = \frac{1}{1 + e^{-z}}
+```
 
 - $g(z) \in (0, 1)$, $g(0) = 0.5$, $g(z) \to 1$ as $z \to \infty$, $g(z) \to 0$ as $z \to -\infty$.
 - Useful derivative: $g'(z) = g(z)\,(1 - g(z))$.
 
 **Interpretation:** $h_\theta(x)$ = estimated probability that $y = 1$.
 
-$$P(y = 1 \mid x; \theta) = h_\theta(x), \qquad P(y = 0 \mid x; \theta) = 1 - h_\theta(x)$$
+```math
+P(y = 1 \mid x; \theta) = h_\theta(x), \qquad P(y = 0 \mid x; \theta) = 1 - h_\theta(x)
+```
 
 Compact form (works for $y \in \{0, 1\}$):
 
-$$p(y \mid x; \theta) = h_\theta(x)^{\,y} \left( 1 - h_\theta(x) \right)^{1-y}$$
+```math
+p(y \mid x; \theta) = h_\theta(x)^{\,y} \left( 1 - h_\theta(x) \right)^{1-y}
+```
 
 Predict 1 if $h_\theta(x) \ge 0.5$, i.e. if $\theta^T x \ge 0$. So the **decision boundary is $\theta^T x = 0$**, a straight line (or plane).
 
 ### Log-likelihood
 
-$$\ell(\theta) = \sum_{i=1}^{m} \left[ y^{(i)} \log h_\theta(x^{(i)}) + (1 - y^{(i)}) \log \left( 1 - h_\theta(x^{(i)}) \right) \right]$$
+```math
+\ell(\theta) = \sum_{i=1}^{m} \left[ y^{(i)} \log h_\theta(x^{(i)}) + (1 - y^{(i)}) \log \left( 1 - h_\theta(x^{(i)}) \right) \right]
+```
 
 (Its negative is the **binary cross-entropy / log loss** used everywhere in ML, including sklearn and neural networks.)
 
@@ -124,7 +144,7 @@ $$\ell(\theta) = \sum_{i=1}^{m} \left[ y^{(i)} \log h_\theta(x^{(i)}) + (1 - y^{
 
 Using $g' = g(1-g)$ and writing $h = g(\theta^T x)$:
 
-$$
+```math
 \begin{aligned}
 \frac{\partial \ell}{\partial \theta_j}
 &= \left( \frac{y}{h} - \frac{1-y}{1-h} \right) \frac{\partial h}{\partial \theta_j} \\
@@ -132,11 +152,13 @@ $$
 &= \big( y(1-h) - (1-y)h \big) x_j \\
 &= (y - h_\theta(x))\, x_j
 \end{aligned}
-$$
+```
 
 ### Update rule: gradient **ascent** (we maximise $\ell$)
 
-$$\theta_j := \theta_j + \alpha \sum_{i=1}^{m} \left( y^{(i)} - h_\theta(x^{(i)}) \right) x^{(i)}_j$$
+```math
+\theta_j := \theta_j + \alpha \sum_{i=1}^{m} \left( y^{(i)} - h_\theta(x^{(i)}) \right) x^{(i)}_j
+```
 
 **Surprise:** this looks **identical** to the linear regression (LMS) rule, but $h_\theta$ is now the sigmoid, so it's a different algorithm. Lecture 4 (generalised linear models) explains why they share the same form.
 
@@ -154,17 +176,23 @@ A faster alternative to gradient ascent.
 
 To find $\theta$ where $f(\theta) = 0$: draw the tangent line at the current point, jump to where it crosses zero, and repeat.
 
-$$\theta := \theta - \frac{f(\theta)}{f'(\theta)}$$
+```math
+\theta := \theta - \frac{f(\theta)}{f'(\theta)}
+```
 
 ### For maximising $\ell$
 
 The maximum is where $\ell'(\theta) = 0$, so apply Newton with $f = \ell'$:
 
-$$\theta := \theta - \frac{\ell'(\theta)}{\ell''(\theta)}$$
+```math
+\theta := \theta - \frac{\ell'(\theta)}{\ell''(\theta)}
+```
 
 ### Vector version (Newton–Raphson)
 
-$$\theta := \theta - H^{-1} \nabla_\theta \ell(\theta), \qquad H_{jk} = \frac{\partial^2 \ell}{\partial \theta_j \, \partial \theta_k}$$
+```math
+\theta := \theta - H^{-1} \nabla_\theta \ell(\theta), \qquad H_{jk} = \frac{\partial^2 \ell}{\partial \theta_j \, \partial \theta_k}
+```
 
 $H$ is the **Hessian**, the $(n+1) \times (n+1)$ matrix of second derivatives.
 

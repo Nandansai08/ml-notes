@@ -53,11 +53,15 @@ With one feature: $h_\theta(x) = \theta_0 + \theta_1 x_1$, a straight line.
 
 With $n$ features:
 
-$$h_\theta(x) = \theta_0 + \theta_1 x_1 + \theta_2 x_2 + \dots + \theta_n x_n$$
+```math
+h_\theta(x) = \theta_0 + \theta_1 x_1 + \theta_2 x_2 + \dots + \theta_n x_n
+```
 
 **Trick:** define $x_0 = 1$ (the intercept feature). Then
 
-$$h_\theta(x) = \sum_{j=0}^{n} \theta_j x_j = \theta^T x$$
+```math
+h_\theta(x) = \sum_{j=0}^{n} \theta_j x_j = \theta^T x
+```
 
 where $\theta = [\theta_0, \dots, \theta_n]^T$ and $x = [x_0, \dots, x_n]^T$ are both $(n+1)$-dimensional vectors.
 
@@ -67,7 +71,9 @@ where $\theta = [\theta_0, \dots, \theta_n]^T$ and $x = [x_0, \dots, x_n]^T$ are
 
 We want $h_\theta(x^{(i)}) \approx y^{(i)}$ for every training example. Measure the error with **least squares**:
 
-$$J(\theta) = \frac{1}{2} \sum_{i=1}^{m} \left( h_\theta(x^{(i)}) - y^{(i)} \right)^2$$
+```math
+J(\theta) = \frac{1}{2} \sum_{i=1}^{m} \left( h_\theta(x^{(i)}) - y^{(i)} \right)^2
+```
 
 Goal: $\displaystyle \min_\theta J(\theta)$.
 
@@ -80,7 +86,9 @@ Goal: $\displaystyle \min_\theta J(\theta)$.
 
 Start with some $\theta$ (for example all zeros) and repeatedly take a step **downhill** on $J$:
 
-$$\theta_j := \theta_j - \alpha \frac{\partial}{\partial \theta_j} J(\theta) \quad \text{(for all } j \text{ simultaneously)}$$
+```math
+\theta_j := \theta_j - \alpha \frac{\partial}{\partial \theta_j} J(\theta) \quad \text{(for all } j \text{ simultaneously)}
+```
 
 - $\alpha$ = **learning rate** (step size).
 - $:=$ means assignment (overwrite), not equality.
@@ -89,7 +97,7 @@ $$\theta_j := \theta_j - \alpha \frac{\partial}{\partial \theta_j} J(\theta) \qu
 
 For a single example $(x, y)$, $J(\theta) = \frac{1}{2}(h_\theta(x) - y)^2$:
 
-$$
+```math
 \begin{aligned}
 \frac{\partial}{\partial \theta_j} J(\theta)
 &= \frac{\partial}{\partial \theta_j} \frac{1}{2} \left( h_\theta(x) - y \right)^2 \\
@@ -97,13 +105,15 @@ $$
 &= \left( h_\theta(x) - y \right) \cdot \frac{\partial}{\partial \theta_j} \left( \sum_{k=0}^{n} \theta_k x_k - y \right) \\
 &= \left( h_\theta(x) - y \right) x_j && \text{(only the } k=j \text{ term depends on } \theta_j)
 \end{aligned}
-$$
+```
 
 ### The update rule (LMS / Widrow–Hoff rule)
 
 Summing over all $m$ examples gives **batch gradient descent**:
 
-$$\theta_j := \theta_j - \alpha \sum_{i=1}^{m} \left( h_\theta(x^{(i)}) - y^{(i)} \right) x^{(i)}_j$$
+```math
+\theta_j := \theta_j - \alpha \sum_{i=1}^{m} \left( h_\theta(x^{(i)}) - y^{(i)} \right) x^{(i)}_j
+```
 
 Repeat until convergence.
 
@@ -160,20 +170,26 @@ For linear regression only, you can solve for the optimal $\theta$ **in one step
 
 Stack the data into matrices:
 
-$$
+```math
 X = \begin{bmatrix} — (x^{(1)})^T — \\ — (x^{(2)})^T — \\ \vdots \\ — (x^{(m)})^T — \end{bmatrix} \in \mathbb{R}^{m \times (n+1)}, \qquad
 \vec{y} = \begin{bmatrix} y^{(1)} \\ y^{(2)} \\ \vdots \\ y^{(m)} \end{bmatrix} \in \mathbb{R}^{m}
-$$
+```
 
 Then $X\theta - \vec{y}$ is the vector of all errors, and
 
-$$J(\theta) = \frac{1}{2} (X\theta - \vec{y})^T (X\theta - \vec{y})$$
+```math
+J(\theta) = \frac{1}{2} (X\theta - \vec{y})^T (X\theta - \vec{y})
+```
 
 Take the gradient, set it to zero:
 
-$$\nabla_\theta J(\theta) = X^T X \theta - X^T \vec{y} = 0$$
+```math
+\nabla_\theta J(\theta) = X^T X \theta - X^T \vec{y} = 0
+```
 
-$$\boxed{\theta = (X^T X)^{-1} X^T \vec{y}}$$
+```math
+\boxed{\theta = (X^T X)^{-1} X^T \vec{y}}
+```
 
 ### Matrix derivative tools used in the lecture
 
