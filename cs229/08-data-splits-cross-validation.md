@@ -179,7 +179,7 @@ Cost: about $O(n^2)$ model trainings. (**Backward search** is the reverse: start
 ## 8. Questions / to look up
 
 - [ ] What prior gives **L1 regularization (lasso)**? (Laplace prior.) Why does L1 push weights to exactly zero, so it does feature selection for free?
-- [ ] Bias–variance decomposition of the error, formally: Lecture 9 (approximation/estimation error, ERM).
+- [ ] Bias–variance decomposition of the error, formally: Lecture 9 (approximation/estimation error, ERM). Optional, after GSoC applications.
 - [ ] How do sklearn's `Ridge(alpha=...)` and `LogisticRegression(C=...)` map to $\lambda$? (`alpha` ≈ $\lambda$, `C` ≈ $1/\lambda$.)
 - [ ] When the data has a time order, is random k-fold still OK? (Look up `TimeSeriesSplit`.)
 
@@ -221,4 +221,4 @@ Compare with sklearn: `from sklearn.model_selection import cross_val_score, KFol
 
 ---
 
-**Next:** Zoomcamp Modules 3–4 (per my plan), then CS229 Lecture 9: approximation and estimation error, ERM.
+**Next:** Zoomcamp Modules 3–4, then CS229 Lecture 10: decision trees and ensemble methods (before Zoomcamp Module 6). Skipping Lecture 9 (approximation/estimation error, ERM: learning theory) for now; optional, revisit after GSoC applications.
